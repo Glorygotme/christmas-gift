@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Christmas Gift For You ❤️</title>
+    <!-- Elegant Serif & Sans-Serif Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Ambient Lighting & Decorative Frame -->
+    <div class="ambient-bg"></div>
+    <div class="frame-border"></div>
+
+    <!-- Top Controls: Ambient Music Box Toggle -->
+    <div class="top-controls">
+        <button id="music-toggle-btn" class="icon-pill-btn" aria-label="Toggle Christmas music box melody">
+            <svg id="music-icon" viewBox="0 0 24 24">
+                <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+            </svg>
+            <span id="music-label">Music: Off</span>
+        </button>
+    </div>
+
+    <!-- Canvas for Snowflakes, Sparkles & Gift Opening Particle Burst -->
+    <canvas id="particle-canvas"></canvas>
+
+    <main class="app-container">
+        <!-- STAGE 1: THE CHRISTMAS GIFT -->
+        <section id="gift-stage" class="gift-stage" aria-label="Christmas Gift Surprise">
+            <span class="eyebrow-tag">A Special Delivery</span>
+            <h1 class="intro-headline">I have a little Christmas surprise for you... ❤️</h1>
+
+            <div id="gift-scene" class="gift-scene" aria-label="Locked Christmas gift box">
+                <div class="gift-aura"></div>
+
+                <div id="gift-box" class="gift-box-wrapper">
+                    <div class="inner-box-glow"></div>
+                    <div class="gift-lid">
+                        <div class="gift-bow">
+                            <div class="bow-loop left"></div>
+                            <div class="bow-loop right"></div>
+                        </div>
+                        <div class="ribbon-vertical"></div>
+                    </div>
+
+                    <div class="heart-seal" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                    </div>
+
+                    <div class="gift-base">
+                        <div class="ribbon-horizontal"></div>
+                        <div class="ribbon-vertical"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Boy & Girl Rose/Heart Delivery Puzzle -->
+            <div class="love-puzzle-box">
+                <p id="puzzle-instruction" class="puzzle-instruction">
+                    Drag the rose &amp; love to his hand to give it to her ❤️
+                </p>
+
+                <div class="couple-stage">
+                    <svg class="couple-svg" viewBox="0 0 340 135" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="goldFigureGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#fff4c4" />
+                                <stop offset="55%" stop-color="#d4af37" />
+                                <stop offset="100%" stop-color="#8c6512" />
+                            </linearGradient>
+                        </defs>
+                        <g transform="translate(38, 16)">
+                            <circle cx="34" cy="20" r="13" fill="url(#goldFigureGrad)" />
+                            <path d="M21 18C21 10 28 6 36 7C43 8 47 12 47 17C42 13 31 13 21 18Z" fill="#fff6d1" opacity="0.65" />
+                            <path d="M18 42C18 36 25 34 34 34C43 34 49 37 51 43L55 82H15L18 42Z" fill="url(#goldFigureGrad)" />
+                            <path d="M21 82L19 118H29L33 84L38 118H48L45 82H21Z" fill="url(#goldFigureGrad)" />
+                            <path d="M47 43C62 48 78 51 96 49C99 49 101 53 97 55C78 59 60 56 44 51Z" fill="url(#goldFigureGrad)" />
+                        </g>
+                        <path d="M170 22C167 18 161 19 161 24C161 28 170 33 170 33C170 33 179 28 179 24C179 19 173 18 170 22Z" fill="#f3e5ab" opacity="0.45" />
+                        <g transform="translate(222, 18)">
+                            <path d="M36 7C24 7 18 17 17 33C16 44 13 52 10 56C16 57 22 54 25 48V24H47V48C50 54 56 57 62 56C59 52 56 44 55 33C54 17 48 7 36 7Z" fill="#b88c24" />
+                            <circle cx="36" cy="20" r="12.5" fill="url(#goldFigureGrad)" />
+                            <path d="M24 38C25 34 30 33 36 33C42 33 47 34 48 38L58 88H14L24 38Z" fill="url(#goldFigureGrad)" />
+                            <path d="M27 88L26 116H34L36 88L38 116H46L45 88H27Z" fill="url(#goldFigureGrad)" />
+                            <path d="M25 42C12 48 0 51 -14 50C-17 50 -18 54 -14 56C1 59 14 55 27 49Z" fill="url(#goldFigureGrad)" />
+                        </g>
+                    </svg>
+                    <div id="drop-target-zone" class="drop-target-zone" aria-label="Drop the rose and love here"></div>
+                </div>
+
+                <div class="draggable-dock" id="draggable-dock">
+                    <div class="token-slot" id="token-slot">
+                        <div id="love-token" class="draggable-love-token" role="button" tabindex="0" aria-label="Drag this rose and heart between the boy and girl">
+                            <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" style="pointer-events: none;">
+                                <path d="M18 31.5L15.9 29.6C8.4 22.8 3.5 18.3 3.5 12.8C3.5 8.3 7 4.8 11.5 4.8C14 4.8 16.5 6 18 7.8C19.5 6 22 4.8 24.5 4.8C29 4.8 32.5 8.3 32.5 12.8C32.5 18.3 27.6 22.8 20.1 29.6L18 31.5Z" fill="#7a0c24" />
+                                <path d="M18 11C15.5 11 13.5 13 13.5 15.5C13.5 18 15.5 20 18 20C20.5 20 22.5 18 22.5 15.5C22.5 13 20.5 11 18 11ZM18 13.5C19.1 13.5 20 14.4 20 15.5C20 16.6 19.1 17.5 18 17.5C16.9 17.5 16 16.6 16 15.5C16 14.4 16.9 13.5 18 13.5Z" fill="#fff3c4" />
+                                <path d="M18 20V26.5M18 23.5L15 21.5M18 24.5L21 22.5" stroke="#fff3c4" stroke-width="1.8" stroke-linecap="round" />
+                            </svg>
+                        </div>
+                    </div>
+                    <span id="drag-hint-pill" class="drag-hint-pill">Drag to give ↗</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- STAGE 2: HEARTFELT MESSAGE & POLAROID MEMORIES -->
+        <section id="reveal-stage" class="reveal-stage" aria-label="Your Christmas Letter">
+            <article class="letter-card">
+                <div id="her-portrait-wrapper" class="her-portrait-wrapper">
+                    <div id="her-portrait-ring" class="her-portrait-ring">
+                        <div id="her-portrait-inner" class="her-portrait-inner"></div>
+                        <div class="her-portrait-badge" aria-hidden="true">❤️</div>
+                    </div>
+                    <p id="her-name-tag" class="her-name-tag"></p>
+                </div>
+
+                <div id="message-container" class="message-lines"></div>
+
+                <div id="golden-heart-finale" class="golden-heart-finale" aria-hidden="true">
+                    <svg class="golden-heart-svg" viewBox="0 0 24 24">
+                        <defs>
+                            <linearGradient id="goldHeartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#fff6d1" />
+                                <stop offset="45%" stop-color="#e5c158" />
+                                <stop offset="100%" stop-color="#a67c1e" />
+                            </linearGradient>
+                        </defs>
+                        <path fill="url(#goldHeartGrad)" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                </div>
+            </article>
+
+            <div id="memories-section" class="memories-section">
+                <div class="memories-divider">Our Moments</div>
+                <div id="polaroid-grid" class="polaroid-grid"></div>
+            </div>
+
+            <div id="replay-wrapper" class="replay-wrapper">
+                <button id="replay-btn" class="replay-btn">Wrap Gift Again ✨</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
